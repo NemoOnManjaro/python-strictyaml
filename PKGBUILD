@@ -21,16 +21,16 @@ makedepends=(
   python-setuptools
   python-wheel
 )
-source=("git+https://github.com/crdoconnor/strictyaml#tag=$pkgver")
-b2sums=('411d78f37d5cbc809c95544957904a282b1202c68a76619f00df7b8d9a1e3476b63dd5a7006d85d2a4384621323ca75b72402d439c3cbee5ddaa8a4a7418360c')
+source=("https://github.com/crdoconnor/strictyaml/archive/refs/tags/$pkgver.tar.gz")
+b2sums=('SKIP')
 
 build() {
-  cd strictyaml
+  cd strictyaml-$pkgver
   python -m build --wheel --no-isolation
 }
 
 package() {
-  cd strictyaml
+  cd strictyaml-$pkgver
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 LICENSE.txt -t "$pkgdir/usr/share/licenses/$pkgname"
 }
